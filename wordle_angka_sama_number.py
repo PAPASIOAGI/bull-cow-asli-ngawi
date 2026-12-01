@@ -20,7 +20,7 @@ def cek_tebakan(tebakan):
     if not tebakan.isdigit():
         return ("harus angka mas, bukan huruf woilah")
     if len(set(tebakan)) != 4:
-        return ("ga valid, jangan kayak password komdigi mas. mikirs kirk")
+        return ("ga valid, mikirs kirk")
     return None
 
 def buat_rahasia():
@@ -48,6 +48,8 @@ def main():
         if bulls == 4:
             print("Selamat! Anda berhasil menebak angka rahasia!")
             break
+
+# def hitung_duplikat(rahasia, tebakan):
 
 
 def uji():
