@@ -1,6 +1,6 @@
 import random
 
-RAHASIA_TES  = "1807"
+RAHASIA_TES  = "6712"
 
 def hitung(rahasia, tebakan):
     BULL = 0
@@ -14,13 +14,13 @@ def hitung(rahasia, tebakan):
                     COW += 1
     return (BULL, COW)
 
-def cek_tebakan(tebakan):
+def cek_tebakan(tebakan, BULL=0, COW=0):
     if len(tebakan) != 4:
         return ("ga valid mas, harus 4 digit cik")
     if not tebakan.isdigit():
         return ("harus angka mas, bukan huruf woilah")
     if len(set(tebakan)) != 4:
-        return ("ga valid, mikirs kirk")
+        return (f"ga valid, mikirs kirk bull: {BULL}, cow: {COW}")
     return None
 
 def buat_rahasia():
@@ -31,13 +31,15 @@ def buat_rahasia():
 
 
 def main():
-    rahasia = buat_rahasia()
+    rahasia = RAHASIA_TES
     print("Selamat datang di wordle ada angka sama number")
     print("Tebak angka 4 digit dengan digit yang berbeda.")
     while True:
         tebakan = input("Masukkan jawaban: ")
 
-        validasi = cek_tebakan(tebakan)
+        bulls, cows = hitung(rahasia, tebakan)
+
+        validasi = cek_tebakan(tebakan, bulls, cows)
         if validasi is not None:
             print(validasi)
             continue
